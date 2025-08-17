@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker - Subjects</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Study Tracker</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="subjects.html" class="active"><i class="fas fa-book"></i> Subjects</a></li>
+            <li><a href="#" id="theme-toggle"><i class="fas fa-moon"></i> Theme</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="page-header">
+            <h1>Manage Subjects</h1>
+            <p>Add, edit, and track your study subjects</p>
+        </header>
+
+        <!-- Add Subject Form -->
+        <section class="add-subject-section">
+            <div class="card">
+                <h2>Add New Subject</h2>
+                <form id="add-subject-form" class="subject-form">
+                    <div class="form-group">
+                        <label for="subject-name">Subject Name</label>
+                        <input type="text" id="subject-name" name="subject-name" required placeholder="e.g., Mathematics, Physics">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="total-chapters">Total Chapters/Tasks</label>
+                            <input type="number" id="total-chapters" name="total-chapters" min="1" required placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="completed-chapters">Completed Chapters/Tasks</label>
+                            <input type="number" id="completed-chapters" name="completed-chapters" min="0" required placeholder="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Subject
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Subjects List -->
+        <section class="subjects-section">
+            <div class="card">
+                <h2>Your Subjects</h2>
+                <div class="subjects-container" id="subjects-container">
+                    <div class="empty-state">
+                        <i class="fas fa-book"></i>
+                        <p>No subjects added yet</p>
+                        <p>Add your first subject above to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Subject Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Subject</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="edit-subject-form" class="subject-form">
+                <input type="hidden" id="edit-subject-id">
+                <div class="form-group">
+                    <label for="edit-subject-name">Subject Name</label>
+                    <input type="text" id="edit-subject-name" name="edit-subject-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-total-chapters">Total Chapters/Tasks</label>
+                        <input type="number" id="edit-total-chapters" name="edit-total-chapters" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-completed-chapters">Completed Chapters/Tasks</label>
+                        <input type="number" id="edit-completed-chapters" name="edit-completed-chapters" min="0" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Subject</h3>
+                <button class="close-btn" id="close-delete-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete "<span id="delete-subject-name"></span>"?</p>
+                <p>This action cannot be undone.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancel-delete">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Study Tracker</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="subjects.html"><i class="fas fa-book"></i> Subjects</a></li>
+            <li><a href="#" id="theme-toggle"><i class="fas fa-moon"></i> Theme</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1>Welcome to Your Study Dashboard</h1>
+            <p>Track your progress and stay motivated!</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Subjects</h3>
+                    <p class="card-number" id="total-subjects">0</p>
+                </div>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Completed</h3>
+                    <p class="card-number" id="total-completed">0</p>
+                </div>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Remaining</h3>
+                    <p class="card-number" id="total-remaining">0</p>
+                </div>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Progress</h3>
+                    <p class="card-number" id="overall-progress">0%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Progress Section -->
+        <section class="progress-section">
+            <div class="card">
+                <h2>Overall Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="overall-progress-bar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progress-percentage">0%</span> Complete
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Subjects -->
+        <section class="recent-subjects">
+            <div class="card">
+                <h2>Recent Subjects</h2>
+                <div class="subjects-grid" id="recent-subjects-grid">
+                    <div class="empty-state">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>No subjects added yet</p>
+                        <a href="subjects.html" class="btn btn-primary">Add Your First Subject</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="card">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <a href="subjects.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add New Subject
+                    </a>
+                    <a href="subjects.html" class="btn btn-secondary">
+                        <i class="fas fa-edit"></i>
+                        Manage Subjects
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html> 
